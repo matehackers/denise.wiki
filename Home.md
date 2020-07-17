@@ -111,3 +111,23 @@ ff02::2      ip6-allrouters
 104.238.151.247 denise.matehackers.org  denise
 2001:19f0:7002:ca2:5400:02ff:fecd:3273  denise.matehackers.org  denise
 ```
+
+``` bash
+iuri@denise:~$ cat .config/systemd/user/matebot-mate_obot.service
+```
+``` systemd
+[Unit]
+Description=MateBot daemon
+After=network.target nss-lookup.target
+
+[Service]
+Type=simple
+Environment="LC_ALL=C.UTF-8"
+Environment="LANG=C.UTF-8"
+ExecStart=/home/iuri/.local/bin/pipenv run python start.py telepot mate_obot
+WorkingDirectory=/home/iuri/git/matehackers/tg-matebot/
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+```
