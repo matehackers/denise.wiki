@@ -131,3 +131,19 @@ Restart=on-failure
 [Install]
 WantedBy=multi-user.target
 ```
+
+``` bash
+iuri@denise:~$ cat .config/systemd/user/ipfs.service
+```
+``` systemd
+[Unit]
+Description=IPFS daemon
+After=network.target
+
+[Service]
+ExecStart=/home/iuri/bin/ipfs daemon --migrate
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
+```
