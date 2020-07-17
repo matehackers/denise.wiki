@@ -13,11 +13,23 @@ Alguns links sobre a Denise:
 * [Google Scholar](https://scholar.google.com/citations?user=z3StbEUAAAAJ&hl=pt_br)  
 * [Escavador](https://www.escavador.com/sobre/4663252/denise-ramires-machado)  
 
-## SSH Fingerprint
+## Informações
+
+O servidor é uma VPS da [Vultr](https://vultr.com) localizado em um datacenter em Tóquio.  
+
+### Endereços públicos
+
+IPv4: **104.238.151.247**
+
+IPv6: **2001:19f0:7002:ca2:5400:02ff:fecd:3273**
+
+DNS reverso: **denise.matehackers.org**
+
+### SSH Fingerprint
 
 Quem quiser shell no servidor fala com o [@iuriguilherme](https://github.com/iuriguilherme) ([@desobedientecivil](https://t.me/desobedientecivil) no [grupo de telegram do matehackers](https://t.me/matehackerspoa)).
 
-```bash
+``` bash
 iuri@denise:~$ for KEY in /etc/ssh/*.pub; do ssh-keygen -lf $KEY; ssh-keygen -lE md5 -f $KEY; done
 256 SHA256:xK/39Ec52RZxf/dCKUQ6MOTsmtG0RhgAO8cfTvzpo4Q root@guest (ECDSA)
 256 MD5:64:c0:50:84:6e:52:2b:40:7b:6f:b4:86:e9:83:25:d8 root@guest (ECDSA)
@@ -25,4 +37,75 @@ iuri@denise:~$ for KEY in /etc/ssh/*.pub; do ssh-keygen -lf $KEY; ssh-keygen -lE
 256 MD5:d1:59:da:b7:63:81:3c:6d:ed:a5:ce:8d:37:b6:d3:ff root@guest (ED25519)
 2048 SHA256:M/IbV78C7poyCfU80j0JWvFh5nbc1TBjcMVb5HHK0jE root@guest (RSA)
 2048 MD5:f2:9d:a5:c4:8d:87:b5:60:e6:69:3a:7c:af:73:60:9f root@guest (RSA)
+```
+
+## Software
+
+O sistema operacional é Debian 10 (buster).
+
+`sudo apt install`
+
+Em ordem alfabética:
+
+* byobu
+* certbot
+* ffmpeg
+* git
+* nginx
+* python2.7
+* python3.7
+* python3-pip
+* rsync
+
+## Configuração
+
+_TODO: migrar estes arquivos para o repositório_
+
+``` bash
+iuri@denise:~$ cat /etc/nginx/sites-enabled/denise.conf
+```
+``` nginx
+server {
+  listen 80;
+  listen [::]:80;
+  server_name denise.matehackers.org;
+  root /var/www/denise;
+  location /arquivos {
+    autoindex on;
+  }
+}
+```
+
+``` bash
+iuri@denise:~$ cat /var/www/denise/index.html
+```
+``` html
+<!DOCTYPE HTML>
+<html>
+<head>
+  <meta charset='UTF-8' />
+</head>
+<body>
+<p><img src='./arquivos/s200_denise.machado.jpg' /></p>
+<p>Este servidor &eacute; dedicado a Denise Ramires Machado. <a href='https://github.com/matehackers/denise/wiki' target='_blank'>Saiba mais</a></p>
+</body>
+</html>
+<!-- R.I.P. Denise Ramires Machado -->
+```
+
+``` bash
+iuri@denise:~$ cat /etc/hosts
+```
+
+``` hosts
+127.0.0.1    localhost
+127.0.1.1    denise.matehackers.org denise
+
+# The following lines are desirable for IPv6 capable hosts
+::1          localhost ip6-localhost ip6-loopback
+ff02::1      ip6-allnodes
+ff02::2      ip6-allrouters
+
+104.238.151.247 denise.matehackers.org  denise
+2001:19f0:7002:ca2:5400:02ff:fecd:3273  denise.matehackers.org  denise
 ```
