@@ -51,7 +51,9 @@ Em ordem alfabética:
 * certbot
 * ffmpeg
 * git
+* ipfs
 * nginx
+* pipenv
 * python2.7
 * python3.7
 * python3-pip
