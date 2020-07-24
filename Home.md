@@ -39,6 +39,14 @@ iuri@denise:~$ for KEY in /etc/ssh/*.pub; do ssh-keygen -lf $KEY; ssh-keygen -lE
 2048 MD5:f2:9d:a5:c4:8d:87:b5:60:e6:69:3a:7c:af:73:60:9f root@guest (RSA)
 ```
 
+## Serviços
+
+### Site
+
+* Clearnet: <https://denise.matehackers.org/>
+* Tor: <http://gytdkc5fei2ow5s7hdrppbin4rlogqzqhbabvvra2qb3flccuxsnrdqd.onion>
+* IPFS: [/ipns/denise.matehackers.org](https://ipfs.io/ipns/QmWAPf1TQAQRwaGo3xqnRkRjGAqJi8oRBoGMHJP6FRumq7)
+
 ## Software
 
 O sistema operacional é Debian 10 (buster).
