@@ -132,6 +132,10 @@ Restart=on-failure
 WantedBy=multi-user.target
 ```
 
+### IPFS
+
+#### Systemd
+
 ``` bash
 iuri@denise:~$ cat .config/systemd/user/ipfs.service
 ```
@@ -146,4 +150,14 @@ Restart=on-failure
 
 [Install]
 WantedBy=default.target
+```
+
+#### IPNS
+
+``` bash
+iuri@denise:~$ cat ~/bin/ipfs-denise.bash
+#!/bin/bash
+## Atualiza /ipns/denise.matehackers.org
+
+ipfs name publish /ipfs/$(ipfs add --fscache --recursive --progress /var/www/denise | grep -e ' denise$' | awk '{ print $2 }')
 ```
