@@ -167,5 +167,6 @@ iuri@denise:~$ cat ~/bin/ipfs-denise.bash
 #!/bin/bash
 ## Atualiza /ipns/denise.matehackers.org
 
-ipfs name publish /ipfs/$(ipfs add --fscache --recursive --progress /var/www/denise | grep -e ' denise$' | awk '{ print $2 }')
+ipfs name publish /ipfs/$(ipfs add --recursive --dereference-args --quieter --pin --fscache --cid-version 1 /var/www/denise)
 ```
+
