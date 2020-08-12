@@ -13,6 +13,8 @@ Alguns links sobre a Denise:
 * [Google Scholar](https://scholar.google.com/citations?user=z3StbEUAAAAJ&hl=pt_br)  
 * [Escavador](https://www.escavador.com/sobre/4663252/denise-ramires-machado)  
 
+---
+
 ## Informações
 
 O servidor é uma VPS da [Vultr](https://vultr.com) localizado em um datacenter em Tóquio.  
@@ -38,6 +40,8 @@ iuri@denise:~$ for KEY in /etc/ssh/*.pub; do ssh-keygen -lf $KEY; ssh-keygen -lE
 2048 SHA256:M/IbV78C7poyCfU80j0JWvFh5nbc1TBjcMVb5HHK0jE root@guest (RSA)
 2048 MD5:f2:9d:a5:c4:8d:87:b5:60:e6:69:3a:7c:af:73:60:9f root@guest (RSA)
 ```
+
+---
 
 ## Serviços
 
@@ -67,41 +71,9 @@ Em ordem alfabética:
 * python3-pip
 * rsync
 
+---
+
 ## Configuração
-
-_TODO: migrar estes arquivos para o repositório_
-
-``` bash
-iuri@denise:~$ cat /etc/nginx/sites-enabled/denise.conf
-```
-``` nginx
-server {
-  listen 80;
-  listen [::]:80;
-  server_name denise.matehackers.org;
-  root /var/www/denise;
-  location /arquivos {
-    autoindex on;
-  }
-}
-```
-
-``` bash
-iuri@denise:~$ cat /var/www/denise/index.html
-```
-``` html
-<!DOCTYPE HTML>
-<html>
-<head>
-  <meta charset='UTF-8' />
-</head>
-<body>
-<p><img src='./arquivos/s200_denise.machado.jpg' /></p>
-<p>Este servidor &eacute; dedicado a Denise Ramires Machado. <a href='https://github.com/matehackers/denise/wiki' target='_blank'>Saiba mais</a></p>
-</body>
-</html>
-<!-- R.I.P. Denise Ramires Machado -->
-```
 
 ``` bash
 iuri@denise:~$ cat /etc/hosts
@@ -140,7 +112,15 @@ Restart=on-failure
 WantedBy=multi-user.target
 ```
 
+---
+
 ### IPFS
+
+Gateway IPFS disponível em <https://denise.matehackers.org/ipfs/>
+
+IPNS para denise.matehackers.org é [/ipns/denise.matehackers.org](https://ipfs.io/ipns/denise.matehackers.org)
+
+Atualmente no CIDv1 **bafybeiduhsvjotywptuavwbbzwu27zhhc73girdmj5onwtlftvubh72ewy** ou CIDv0 **QmWAPf1TQAQRwaGo3xqnRkRjGAqJi8oRBoGMHJP6FRumq7**  
 
 #### Systemd
 
@@ -169,4 +149,12 @@ iuri@denise:~$ cat ~/bin/ipfs-denise.bash
 
 ipfs name publish /ipfs/$(ipfs add --recursive --dereference-args --quieter --pin --fscache --cid-version 1 /var/www/denise)
 ```
+
+---
+
+### Aufem
+
+Clone do site [Autonomia Feminista Tecnologica](https://github.com/aufem)  
+
+Disponível em <https://denise.matehackers.org/aufem>.  
 
