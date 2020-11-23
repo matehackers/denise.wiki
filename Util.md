@@ -22,3 +22,45 @@ Vá para a interface web. Configurações do repositório (repository settings),
 git push --delete origin master   # delete branch master remoto
 git remote prune origin           # delete o rastreamento desse branch
 ```
+
+---
+
+## Systemd
+
+Colocar os arquivos de serviço em `~/.config/systemd/user/*.service`  
+
+```bash
+$ systemctl --user daemon-reload
+$ systemctl --user enable ipfs.service
+$ systemctl --user start ipfs.service
+```
+
+---
+
+## Bash
+
+### Rsync
+
+```bash
+$ rsync -avvhSP origem/ destino/
+```
+
+### Tar
+
+Extrair aqui e agora:  
+
+```bash
+$ tar -xvf arquivo.tar
+```
+
+Arquivo novo, compressão máxima com timestamp no nome do arquivo:  
+
+```bash
+$ XZ_OPT=-e9 ionice -c 2 -n 7 nice -n 19 tar -casSvpnf -C /destino/ arquivo_$(date +%s).tar.xz diretorio
+```
+
+Procurar uma ideia melhor sobre como usar tar:  
+
+```bash
+$ man tar
+```
