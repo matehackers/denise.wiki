@@ -158,3 +158,28 @@ Clone do site [Autonomia Feminista Tecnologica](https://github.com/aufem)
 
 Disponível em <https://denise.matehackers.org/aufem>.  
 
+---
+
+### MatePad
+
+[Etherpad Lite](https://etherpad.org)  
+
+Disponível em <https://pad.matehackers.org/>  
+
+Se algum plugin estiver desatualizado ou com falha de segurança, avise a gente que o problema será consertado mais rápido do que hackeando o nosso pad e me fazendo perder tempo consertando ;)  
+
+#### Installed plugins
+
+Name | Description | Version
+--- | --- | ---
+activepads | Gives the ability to list pads people are working on. | 0.0.1
+adminpads3 | Etherpad plugin to list and delete pads in /admin. | 1.1.3
+copy_paste_images | Copy and Paste images from clipboard to a pad | 0.0.21
+hash_auth | Allow the use of hashed passwords in etherpad-lite. | 3.0.2
+headings2 | Adds heading support to Etherpad Lite. Includes improved suppot for export, i18n etc. | 0.1.4
+hide_referrer | Don't pass the referring URL to third parties. This handles the security/privacy issue where you don't want the third party service to know your pad URL. Improves Privacy. | 0.0.15
+what_have_i_missed | What have I missed when I have been away from a pad? Diff view in a modal then additional functionality for reviewing changes | 0.0.8
+
+---
+
+Quem usar algum dos serviços e quiser contribuir financeiramente, acesse <https://matehackers.org/renda>  
