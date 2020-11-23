@@ -1,0 +1,1 @@
+Quem usar algum dos serviços e quiser contribuir financeiramente, acesse <https://matehackers.org/renda>
