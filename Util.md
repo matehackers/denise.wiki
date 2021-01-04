@@ -64,3 +64,7 @@ Procurar uma ideia melhor sobre como usar tar:
 ```bash
 $ man tar
 ```
+
+## NodeJS
+
+Para instalar NodeJS (e NPM) no Linux Debian-like: https://github.com/nodesource/distributions/blob/master/README.md
